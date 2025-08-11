@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Celestial Oracle - New Orleans</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4a148c, #880e4f);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        p {
+            max-width: 450px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        input[type="text"] {
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            width: 280px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        button {
+            background-color: #6a1b9a;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #4a148c;
+        }
+        #result {
+            margin-top: 22px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            min-height: 60px;
+        }
+        footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #d1c4e9;
+        }
+        a {
+            color: #d1c4e9;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>The Celestial Oracle</h1>
+    <p>Welcome to New Orleans’ trusted source for personalized fortune readings and guidance.</p>
+    <p>Enter your unique code below to unlock your personalized message from the stars.</p>
+    <input type="text" id="codeInput" placeholder="Enter your unique code" />
+    <button onclick="checkCode()">Reveal My Reading</button>
+    <div id="result"></div>
+
+    <p>Know someone who needs a little guidance? <a href="mailto:?subject=Your Celestial Oracle Reading&amp;body=Check out The Celestial Oracle for personalized readings: http://www.celestialoracle.com">Send a friend a reading</a> and brighten their day.</p>
+
+    <footer>© 2025 The Celestial Oracle – New Orleans, LA</footer>
+
+    <script>
+        const validCodes = {
+            'FRIEND123': 'Your journey is just beginning. The stars shine bright on your path ahead. Trust your instincts and embrace new opportunities.',
+            'LUCKY456': 'A fresh wave of positive energy is coming your way. Stay open and ready for unexpected blessings.',
+            'LOVE789': 'Love is near. Keep your heart open and be ready to welcome new connections into your life.'
+        };
+
+        function checkCode() {
+            const code = document.getElementById('codeInput').value.trim().toUpperCase();
+            const resultDiv = document.getElementById('result');
+            if (validCodes[code]) {
+                resultDiv.textContent = validCodes[code];
+            } else {
+                resultDiv.textContent = 'Invalid code. Please check and try again.';
+            }
+        }
+    </script>
+</body>
+</html>
